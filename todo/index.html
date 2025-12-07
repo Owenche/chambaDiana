@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Proyecto - Elegir Carrera</title> 
+  <style>
+    :root{
+      --vino:#800020;
+      --blanco:#ffffff;
+      --azul:#7fb7ff;
+      --azul-claro:#cfe8ff;
+      --morado-claro:#e9dbff;
+      --sombra: rgba(34,34,34,0.08);
+      --panel-bg:#f8fbff;
+      --card-bg:#ffffff;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      margin:0; padding:0;
+      color:var(--blanco);
+      background:var(--vino);
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:12px 20px;
+      background-color:var(--blanco);
+      border-bottom:4px solid var(--vino);
+    }
+    header img{
+      width:56px;
+      height:56px;
+      object-fit:cover;
+      border-radius:8px;
+      box-shadow:0 2px 6px var(--sombra);
+    }
+    header h1{
+      margin:0;
+      font-size:24px;
+      text-align:center;
+      flex:1;
+      color:var(--vino);
+      font-weight:700;
+      font-style:italic;
+    }
+
+    /* Menú */
+    nav{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      background:var(--vino);
+      border-bottom:3px solid var(--blanco);
+      padding:10px 0;
+    }
+    .option{
+      display:inline-block;
+      color:var(--blanco);
+      padding:12px 20px;
+      margin:5px;
+      background:rgba(255,255,255,0.15);
+      border-radius:8px;
+      cursor:pointer;
+      transition:transform .12s, background .12s;
+      min-width:155px;
+      text-align:center;
+    }
+    .option:hover{
+      background:rgba(255,255,255,0.25);
+      transform:translateY(-2px);
+    }
+    .option.active{
+      background:rgba(255,255,255,0.35);
+      border:2px solid var(--blanco);
+    }
+    .option h4{margin:0; font-size:17px}
+    .option p{margin:3px 0 0 0; font-size:13px}
+
+    .container{
+      display:flex;
+      flex-direction:column;
+      min-height:70vh;
+      background:var(--blanco);
+      color:#000;
+    }
+
+    main{flex:1; padding:24px}
+
+    #panel-content{
+      margin-bottom:18px;
+      background:linear-gradient(180deg,var(--blanco),#f7f7ff);
+      padding:28px;
+      border-radius:8px;
+      box-shadow:0 2px 8px var(--sombra);
+      min-height:140px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+    }
+    #panel-content h2{
+      margin:0 0 12px 0;
+      color:var(--vino);
+      font-size:26px;
+    }
+    #panel-content h3{
+      color:var(--vino);
+      margin-top:18px;
+      margin-bottom:6px;
+      font-size:20px;
+    }
+    #panel-content p, #panel-content li{
+      font-size:15px;
+      line-height:1.6;
+      text-align:justify;
+    }
+    #panel-content ul{max-width:800px;text-align:left;}
+    #panel-content a{
+      color:var(--vino);
+      font-weight:bold;
+      text-decoration:none;
+    }
+    #panel-content a:hover{text-decoration:underline;}
+    #panel-content img{
+      width:80%;
+      max-width:450px;
+      border-radius:10px;
+      margin:20px 0;
+      box-shadow:0 3px 10px rgba(0,0,0,0.15);
+    }
+
+    .panel-imgs{
+      overflow:hidden;
+      width:100%;
+      margin-top:15px;
+    }
+    .panel-slider{
+      display:flex;
+      gap:12px;
+      animation: scrollImgs 20s linear infinite;
+    }
+    .panel-slider img{
+      width:220px;
+      height:140px;
+      object-fit:cover;
+      border-radius:8px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.06);
+    }
+    @keyframes scrollImgs {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    footer{
+      background:var(--vino);
+      padding:12px 20px;
+      display:flex;
+      justify-content:center;
+      gap:16px;
+      align-items:center;
+    }
+    footer a img{
+      width:36px;
+      height:36px;
+      object-fit:contain;
+      border-radius:6px;
+      padding:4px;
+      background:var(--blanco);
+      transition:transform 0.2s;
+    }
+    footer a img:hover{transform:scale(1.1);}
+
+
+
+    /* 
+   RESPONSIVE 
+  */
+
+
+@media (min-width: 1025px) {
+  #panel-content {
+    max-width: 900px;
+    margin: auto;
+  }
+}
+
+
+@media (max-width: 1024px) {
+  header img {
+    width: 48px;
+    height: 48px;
+  }
+  header h1 {
+    font-size: 22px;
+  }
+  nav {
+    padding: 8px 0;
+  }
+  .option {
+    padding: 10px 16px;
+    min-width: 135px;
+  }
+  #panel-content {
+    padding: 20px;
+  }
+  iframe {
+    width: 100% !important;
+    height: 500px !important;
+  }
+}
+
+
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    gap: 10px;
+  }
+  header h1 {
+    font-size: 20px;
+  }
+  .option {
+    width: 45%;
+    margin: 6px;
+  }
+  #panel-content img {
+    width: 90%;
+  }
+  .panel-slider img {
+    width: 180px;
+    height: 120px;
+  }
+  iframe {
+    height: 420px !important;
+  }
+}
+
+
+@media (max-width: 600px) {
+  body {
+    font-size: 14px;
+  }
+  header img {
+    width: 42px;
+    height: 42px;
+  }
+  header h1 {
+    font-size: 18px;
+  }
+  nav {
+    flex-direction: column;
+  }
+  .option {
+    width: 90%;
+    min-width: auto;
+  }
+  #panel-content h2 {
+    font-size: 22px;
+  }
+  .panel-slider img {
+    width: 150px;
+    height: 100px;
+  }
+  iframe {
+    height: 380px !important;
+  }
+}
+
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 17px;
+  }
+  #panel-content {
+    padding: 16px;
+  }
+  #panel-content p,
+  #panel-content li {
+    font-size: 14px;
+  }
+  .panel-slider img {
+    width: 130px;
+    height: 90px;
+  }
+  iframe {
+    height: 340px !important;
+  }
+  footer a img {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <img src="\inicio\descargar.png" alt="LOGOB">
+    <h1>Carreras no carreritas</h1>
+    <img src="https://images.seeklogo.com/logo-png/48/2/ipn-politecnico-logo-png_seeklogo-488802.png" alt="IPN">
+  </header>
+
+  <nav id="menu">
+    <div class="option" id="op1" data-title="Inicio"
+      data-html='
+      <div class="panel-imgs">
+        <div class="panel-slider">
+          <img src="/inicio/pne.jfif">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAbmFa1-IoRjkeDK8vF2Pz3tIhC6cDTDVbGw&s">
+          <img src="/inicio/grad.jfif">
+          <img src="/inicio/ip.jfif">
+          <img src="/inicio/ipene.jpg">
+        </div>
+      </div>
+      <h3>Bienvenido</h3>
+      <p>En este espacio podrás encontrar información útil sobre orientación vocacional, becas, planteles y las diferentes ofertas educativas que el IPN ofrece. Explora cada apartado del menú para conocer más.</p>
+      <p>El propósito es ayudarte a elegir tu futuro con base en tus intereses, habilidades y metas personales. Recuerda: elegir carrera es elegir proyecto de vida.</p>
+
+      <iframe src="https://www.tiktok.com/embed/v2/7553506125723782408" 
+        width="640" height="660" frameborder="0" allowfullscreen>
+      </iframe>
+      '>
+
+      <h4>Inicio</h4><p>Bienvenido y recursos destacados.</p>
+
+    </div>
+
+    <div class="option" id="op2" data-title="Tests vocacionales"
+      data-html='
+      
+      
+      
+      
+
+      <p>Los tests vocacionales ayudan a identificar tus intereses, habilidades y valores.</p>
+
+      <h3>Principales tests:</h3>
+      <ul>
+        <li><a href="https://www.psicoactiva.com/test/autoconocimiento/test-de-los-intereses-profesionales-de-holland/" target="_blank">Test de Holland</a></li>
+          <img src="tests/rueda.webp">
+        <li><a href="https://riasectest.com/es" target="_blank">RIASEC</a></li>
+          <img src="tests/peorpagadas.jpg">
+        <li><a href="https://www.elegircarrera.net/test-vocacional/" target="_blank">ElegirCarrera</a></li>
+          <img src="tests/graficaas.jpeg">
+        <li><a href="https://www.16personalities.com/es/test-de-personalidad" target="_blank">16 Personalities</a></li>
+          <img src="tests/personalidades.jpg">
+      </ul>
+      '>
+      <h4>Tests</h4><p>Explora tus intereses.</p>
+    </div>
+
+    <div class="option" id="op3" data-title="Oferta educativa del IPN"
+      data-html='
+      <div class="panel-imgs">
+  <div class="panel-slider">
+    <img src="oferta educativa/alumn.jpg">
+    <img src="oferta educativa/burro.jfif">
+    <img src="oferta educativa/IPN.jpg">
+    <img src="oferta educativa/manos arriba.jpg">
+    <img src="https://www.generacionuniversitaria.com.mx/wp-content/uploads/2025/05/Que-son-semiconductores-IPN-3-1024x631.jpg">
+  </div>
+</div>
+
+<h3>Área: Ingeniería y Ciencias Físico-Matemáticas</h3>
+<p>Esta área se enfoca en el desarrollo tecnológico, el diseño de soluciones para problemas reales y el uso de las matemáticas y la física como base para innovar.</p>
+<p>Las carreras de esta área forman profesionales capaces de crear, construir, optimizar y resolver sistemas, procesos e infraestructura en diferentes industrias.</p>
+
+<ul>
+  <li>Desarrollo de tecnología y software</li>
+  <li>Diseño y mejora de maquinaria o infraestructura</li>
+  <li>Investigación científica aplicada</li>
+</ul>
+<p><b>Perfil del estudiante:</b> razonamiento lógico, pensamiento analítico y gusto por resolver problemas.</p>
+
+<h3>Área: Ciencias Médico-Biológicas</h3>
+<p>Esta área está orientada a la preservación y mejora de la salud humana, animal y del ambiente. Forma profesionales capaces de investigar, diagnosticar y aplicar tratamientos, así como desarrollar tecnología e innovación en el sector salud.</p>
+
+<ul>
+  <li>Biología, química y medicina</li>
+  <li>Diagnóstico clínico</li>
+  <li>Investigación biomédica y farmacéutica</li>
+</ul>
+<p><b>Perfil del estudiante:</b> interés por la salud humana o ambiental, sensibilidad social y capacidad de trabajo en equipo.</p>
+
+<h3>Área: Ciencias Sociales y Administrativas</h3>
+<p>Esta área desarrolla habilidades enfocadas en la gestión, organización, comunicación y liderazgo, así como en el análisis del comportamiento social y económico.</p>
+
+<ul>
+  <li>Administración de negocios</li>
+  <li>Contabilidad y finanzas</li>
+  <li>Comercio y relaciones internacionales</li>
+</ul>
+<p><b>Perfil del estudiante:</b> habilidades comunicativas, liderazgo, pensamiento estratégico y capacidad para trabajar con personas.</p>
+
+<h3>Proceso de Admisión</h3>
+<ol style="text-align:left;max-width:800px;">
+  <li>Conoce los requisitos del programa académico.</li>
+  <li>Regístrate en la convocatoria: <a href="https://admision.ipn.mx/" target="_blank">admision.ipn.mx</a></li>
+  <li>Presenta el examen de admisión.</li>
+  <li>Consulta resultados en <a href="https://www.ipn.mx/" target="_blank">ipn.mx</a></li>
+  <li>Completa tu inscripción y entrega documentos.</li>
+</ol>
+<p>El IPN es una de las instituciones más prestigiosas de México, enfocada en ciencia, tecnología e innovación.</p>
+
+      '>
+      <h4>Oferta IPN</h4><p>Descubre carreras del IPN.</p>
+    </div>
+
+    <div class="option" id="op4" data-title="Planteles"
+  data-html='
+    <p>El IPN cuenta con planteles distribuidos en todo el país. Puedes consultarlos desde la página oficial:</p>
+    <p>En el Instituto Politécnico Nacional encontrarás programas académicos diseñados para impulsar tu formación y potenciar tu aprendizaje. Somos una institución líder en desarrollo y difusión del conocimiento científico y tecnológico.</p>
+
+<p>El IPN destaca en áreas como:</p>
+<ul>
+  <li>Ingeniería</li>
+  <li>Física y matemáticas</li>
+  <li>Nuevas tecnologías</li>
+  <li>Ciencias médico-biológicas</li>
+  <li>Ciencias sociales</li>
+</ul>
+    <a href="https://www.ipn.mx/oferta-educativa/educacion-superior/" 
+       target="_blank" 
+       style="display:inline-block;padding:12px 18px;background:#800020;color:white;border-radius:8px;text-decoration:none;font-weight:bold;">
+       Abrir Oferta Educativa del IPN
+    </a>
+
+    <br><br>
+
+    <p>Entre los planteles más destacados se encuentran:</p>
+    <ul>
+      <li>ESIME Zacatenco, Culhuacán y Azcapotzalco</li>
+      <li>UPIBI y ENCB (Ciencias Biológicas)</li>
+      <li>ESCA y ESEO (Administración y Contaduría)</li>
+      <li>UPIICSA y ESFM (Ciencias Exactas y Computación)</li>
+    </ul>
+
+
+    
+  '>
+  <h4>Planteles</h4>
+  <p>Ubicación y modalidades.</p>
+</div>
+
+
+
+    <div class="option" id="op5" data-title="Becas y costos"
+      data-html='
+      
+      
+      
+      
+      <h3>Tipos de becas disponibles</h3>
+      <ul>
+        <li><b>Beca institucional IPN:</b> Apoyo económico según rendimiento académico.</li>
+        <img src="/opcion 5/beca.png">
+        <li><b>Beca Benito Juárez:</b> Para estudiantes de bajos recursos.</li>
+        <img src="/opcion 5/bee.png">
+        <li><b>Beca de Excelencia:</b> Reconocimiento al mejor desempeño escolar.</li>
+        <img src="/opcion 5/ipnbillete.jpg">
+        <li><b>Beca de movilidad internacional:</b> Para estudiar en el extranjero.</li>
+        <img src="/opcion 5/mujer.webp">
+      </ul>
+      <h3>Convocatorias y costos</h3>
+      <p>Consulta requisitos y fechas en <a href="https://www.ipn.mx/servicios/becas.html" target="_blank">ipn.mx/becas</a>. Los costos de inscripción son simbólicos: la educación en el IPN es pública y prácticamente gratuita.</p>
+      <p>Además, existen apoyos para transporte, materiales y alimentación a través de programas internos del Politécnico.</p>
+      '>
+      <h4>Becas</h4><p>Apoyos y costos educativos.</p>
+    </div>
+  </nav>
+
+  <div class="container">
+    <main>
+      <section id="panel-content">
+        <h2>Bienvenido</h2>
+        <p>Selecciona una opción del menú para ver la información aquí.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    
+    <a href="https://www.instagram.com/ipn_oficial/" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"></a>
+    <a href="https://www.facebook.com/ipn.mx?locale=es_LA" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png"></a>
+    <a href="https://x.com/IPN_MX" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png"></a>
+  </footer>
+
+  <script>
+    const options = document.querySelectorAll('.option');
+    const contentPanel = document.getElementById('panel-content');
+
+    function mostrarContenido(opt){
+      const title = opt.dataset.title || 'Sin título';
+      if(opt.dataset.html){
+        contentPanel.innerHTML = '<h2>' + title + '</h2>' + opt.dataset.html;
+      } else {
+        contentPanel.innerHTML = '<h2>' + title + '</h2><p>' + (opt.dataset.content || '') + '</p>';
+      }
+    }
+
+    options.forEach(opt=>{
+      opt.addEventListener('click', ()=>{
+        options.forEach(o=>o.classList.remove('active'));
+        opt.classList.add('active');
+        mostrarContenido(opt);
+      });
+    });
+
+    mostrarContenido(document.getElementById('op1'));
+    document.getElementById('op1').classList.add('active');
+  </script>
+</body>
+</html>
